@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TPO Dashboard · AlgoPrix</title>
+  <link rel="stylesheet" href="/guest-programmes.css">
+  <link rel="stylesheet" href="/college.css">
+  <script type="module" src="/college.js"></script>
+</head>
+<body>
+  <main class="college-workspace">
+    <p id="access" role="status">Checking college access…</p>
+    <div id="college-dashboard" hidden>
+      <header class="college-heading">
+        <div class="tpo-heading-left">
+          <button type="button" id="tpo-menu" class="tpo-menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+          <div>
+            <h1 id="tpo-greeting">Good morning, TPO</h1>
+            <p id="tpo-subtitle">Loading live college metrics…</p>
+          </div>
+        </div>
+        <div class="tpo-actions">
+          <select id="tpo-range" class="tpo-select" aria-label="Dashboard timeframe">
+            <option value="30d">Last 30 Days</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="90d">Last 90 Days</option>
+          </select>
+          <button type="button" id="tpo-upload-jd" class="tpo-upload-btn"></button>
+        </div>
+      </header>
+
+      <div id="tpo-overview">
+        <section class="college-metrics" id="tpo-metrics" aria-label="College metrics"></section>
+
+        <div class="college-grid">
+          <section class="college-panel readiness">
+            <div class="tpo-card-head">
+              <h2>Student Readiness Overview</h2>
+              <div class="tpo-legend" aria-label="Chart legend">
+                <span class="leg-overall"><i aria-hidden="true"></i>Overall</span>
+                <span class="leg-ready"><i aria-hidden="true"></i>Placement Ready</span>
+              </div>
+            </div>
+            <div class="readiness-body">
+              <div class="readiness-ring-col">
+                <div class="readiness-ring" id="tpo-donut"></div>
+                <strong class="readiness-caption">Placement<br>Readiness Score</strong>
+                <span class="readiness-trend" id="tpo-readiness-trend">Loading trend…</span>
+              </div>
+              <div class="readiness-chart-col">
+                <div class="readiness-chart" id="tpo-line-chart"></div>
+                <p class="readiness-hover" id="tpo-chart-readout" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="college-panel skills-card">
+            <div class="tpo-card-head">
+              <h2>Top Topics Practised</h2>
+            </div>
+            <div class="skills-list" id="tpo-skills-list"></div>
+            <div class="tpo-card-foot">
+              <button type="button" id="tpo-skills-details" class="tpo-link-btn">View Details →</button>
+            </div>
+          </section>
+
+          <section class="college-panel ai-panel">
+            <div class="ai-head">
+              <div>
+                <h2>Ask AI for Shortlist <span class="beta-pill">Beta</span></h2>
+                <p>Filter your students by topic, readiness score, branch, or name using live records.</p>
+              </div>
+              <span class="ai-doc-art" id="tpo-ai-art" aria-hidden="true"></span>
+            </div>
+            <form class="ai-search-row" id="tpo-ai-form">
+              <input id="tpo-ai-input" type="search" placeholder="e.g. Graphs, 70%+ readiness, Aarav..." aria-label="Search students or topic requirement">
+              <button type="submit" class="ai-go-btn" aria-label="Run AI shortlist">→</button>
+            </form>
+            <div class="ai-try-row" id="tpo-ai-chips">
+              <span>Try this:</span>
+              <button type="button" class="ai-chip-add" data-query="70%+ readiness" aria-label="Try high readiness filter">+</button>
+              <button type="button" class="ai-chip" data-query="70%+ Ready">70%+ Ready</button>
+              <button type="button" class="ai-chip" data-query="Graphs &amp; Trees">Graphs &amp; Trees</button>
+              <button type="button" class="ai-chip" data-query="Arrays &amp; Strings">Arrays &amp; Strings</button>
+              <button type="button" class="ai-chip" data-query="At Risk">At Risk</button>
+            </div>
+            <div class="ai-results" id="tpo-ai-results" hidden></div>
+          </section>
+        </div>
+
+        <div class="college-bottom-grid">
+          <section class="college-panel platform-card">
+            <div class="tpo-card-head">
+              <h2>Practice &amp; Topic Breakdown</h2>
+              <button type="button" id="tpo-platforms-all" class="tpo-link-btn">View All →</button>
+            </div>
+            <div class="platform-tiles" id="tpo-platform-tiles"></div>
+          </section>
+
+          <section class="college-panel risk-card">
+            <div class="tpo-card-head">
+              <h2>Engagement &amp; At Risk</h2>
+            </div>
+            <div class="risk-split" id="tpo-risk-split"></div>
+          </section>
+
+          <section class="college-panel hiring-card">
+            <div class="tpo-card-head">
+              <h2>Career Tracks &amp; Events</h2>
+              <button type="button" id="tpo-hiring-all" class="tpo-link-btn">View All →</button>
+            </div>
+            <div class="hiring-featured" id="tpo-hiring-featured"></div>
+          </section>
+        </div>
+      </div>
+
+      <section id="tpo-subview" class="tpo-subview" hidden aria-live="polite"></section>
+    </div>
+  </main>
+
+  <dialog id="tpo-dialog" class="tpo-dialog" aria-labelledby="tpo-dialog-title">
+    <div class="tpo-dialog-head">
+      <div>
+        <p class="eyebrow" id="tpo-dialog-eyebrow">ALGOPRIX TPO</p>
+        <h2 id="tpo-dialog-title"></h2>
+      </div>
+      <button type="button" id="tpo-dialog-close" class="tpo-dialog-close" aria-label="Close dialog">×</button>
+    </div>
+    <div id="tpo-dialog-body" class="tpo-dialog-body"></div>
+  </dialog>
+</body>
+</html>

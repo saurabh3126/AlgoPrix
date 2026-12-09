@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.vercel
+.vercel-static
+.chrome-test
+node_modules
+coverage
+*.log
+infra
+tests
+scripts
+compose.yaml
+Dockerfile
+.dockerignore

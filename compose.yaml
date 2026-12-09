@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:4317:4317"
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      # Local private preview over HTTP; production requires HTTPS and MongoDB.
+      NODE_ENV: development
+      APP_ORIGIN: http://127.0.0.1:4317
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 100
+    mem_limit: 256m
+    restart: unless-stopped

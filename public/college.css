@@ -1,0 +1,249 @@
+:root{color-scheme:dark;font-family:Inter,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 72% 8%,#23216944,transparent 48%),radial-gradient(ellipse at 18% 4%,#0b4c5233,transparent 42%),#040b1c;color:#edf3ff;min-height:100vh}
+[hidden]{display:none!important}
+.college-workspace{margin-left:214px;padding:22px 28px 32px;min-height:100vh;max-width:1680px}
+.college-workspace p{color:#9cb0cf;line-height:1.55}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#36e8ce!important;font-weight:700;margin:0 0 6px}
+
+/* Keep the exact student sidebar UI styling while accommodating the TPO college badge */
+body>.gp-sidebar{box-sizing:border-box;width:214px;padding:18px 14px 12px;font-family:Inter,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;overflow-y:auto}
+body>.gp-sidebar .gp-brand{display:flex;gap:0;padding:0 4px 18px;letter-spacing:-1px;border-bottom:1px solid #ffffff0d}
+body>.gp-sidebar .gp-logo{width:176px;max-width:100%;height:54px;display:flex;align-items:center}
+body>.gp-sidebar .gp-logo img{width:100%;height:100%;object-fit:contain;object-position:left center}
+body>.gp-sidebar nav{display:grid;gap:5px;padding-top:16px}
+body>.gp-sidebar nav a{box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;min-height:43px;text-align:left}
+body>.gp-sidebar nav a>svg{width:23px;height:23px;flex:0 0 23px}
+body>.gp-sidebar .gp-nav-divider{border-top:1px solid #20333c80;margin:10px 5px}
+body>.gp-sidebar .gp-sidebar-bottom{margin-top:auto;padding-top:20px}
+body>.gp-sidebar .tpo-college-card{width:100%;margin-bottom:12px;padding:11px 12px;border-radius:16px;text-align:left;color:inherit;font:inherit;cursor:pointer;background:linear-gradient(145deg,#13223b,#0c172b);border-color:#2b3f63}
+body>.gp-sidebar .tpo-college-icon{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:linear-gradient(145deg,#1d355a,#0f1f39);border:1px solid #35527a;display:grid;place-items:center;color:#cfe2ff}
+body>.gp-sidebar .tpo-college-icon svg{width:19px;height:19px;fill:none!important;stroke:currentColor!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body>.gp-sidebar .tpo-college-copy{min-width:0;flex:1}
+body>.gp-sidebar .tpo-college-copy strong{display:block;font-size:12.5px!important;line-height:1.25;font-weight:700;color:#eff6ff}
+body>.gp-sidebar .tpo-college-copy small{display:block;font-size:11px!important;line-height:1.2;color:#9bb2d3;margin-top:3px}
+
+/* Topbar heading & controls */
+.college-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.tpo-heading-left{display:flex;align-items:center;gap:14px}
+.college-heading h1{font-size:27px;font-weight:700;letter-spacing:-.5px;margin:0 0 4px;color:#f5f8ff}
+.college-heading p{font-size:13.5px;margin:0;color:#9bb0cf}
+.tpo-menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #2c4166;border-radius:11px;background:#0e1c36;color:#e5efff;font-size:18px;cursor:pointer;flex-shrink:0}
+.tpo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tpo-actions .profile-menu-wrap{position:relative;flex-shrink:0}
+.tpo-select,.tpo-upload-btn{height:39px;padding:0 14px;border:1px solid #293d63;border-radius:11px;background:linear-gradient(135deg,#12203c,#0b162d);color:#e7f0ff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .16s ease,background .16s ease}
+.tpo-upload-btn{display:inline-flex;align-items:center;gap:8px}
+.tpo-upload-btn svg{width:16px;height:16px;color:#78e9d7}
+.tpo-select:hover,.tpo-upload-btn:hover{border-color:#42f4cf}
+#college-account{width:41px;height:41px;border-radius:50%;border:2px solid #42f4d1;background:#252d63;color:#ffffff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 0 0 3px rgba(66,244,209,.12),0 0 16px rgba(66,244,209,.35)}
+
+/* Shared panel surface */
+.college-panel{border:1px solid #233356;border-radius:18px;background:linear-gradient(145deg,#0d1832,#081124);padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 32px rgba(2,7,18,.48)}
+.tpo-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.tpo-card-head h2,.college-panel>h2{font-size:16px;font-weight:650;letter-spacing:-.2px;color:#f1f6ff;margin:0}
+.tpo-card-foot{display:flex;justify-content:center;margin-top:8px}
+.tpo-link-btn,.tpo-mini-link{background:none;border:0;padding:4px 6px;color:#8cb8f5;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:color .16s ease}
+.tpo-link-btn:hover,.tpo-mini-link:hover{color:#42f4cf}
+
+/* Row 1: 4 KPI sparkline cards */
+.college-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.metric{display:flex;align-items:center;gap:14px;padding:16px 18px;position:relative;overflow:hidden}
+.metric.is-cyan{background:radial-gradient(ellipse at 12% 50%,#14b8a624,transparent 55%),linear-gradient(145deg,#0d1c34,#091326)}
+.metric.is-blue{background:radial-gradient(ellipse at 12% 50%,#3b82f624,transparent 55%),linear-gradient(145deg,#0d1b36,#091225)}
+.metric.is-mint{background:radial-gradient(ellipse at 12% 50%,#10b98124,transparent 55%),linear-gradient(145deg,#0c1e31,#081322)}
+.metric.is-danger{background:radial-gradient(ellipse at 86% 65%,#ef44442b,transparent 62%),linear-gradient(145deg,#1c132b,#0f1024);border-color:#4b2740}
+.kpi-icon{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:13px}
+.kpi-icon svg{width:24px;height:24px}
+.kpi-icon.is-cyan{background:radial-gradient(circle,#2dd4bf44,#0d2e42);border:1px solid #2dd4bf77;color:#40f7dc;box-shadow:0 0 18px #2dd4bf33}
+.kpi-icon.is-blue{background:radial-gradient(circle,#389bff48,#102650);border:1px solid #389bff77;color:#62b5ff;box-shadow:0 0 18px #389bff33}
+.kpi-icon.is-mint{background:radial-gradient(circle,#10b98148,#0e332c);border:1px solid #26e3a877;color:#3cf2bd;box-shadow:0 0 18px #10b98133}
+.kpi-icon.is-danger{background:radial-gradient(circle,#ef44444d,#3f1323);border:1px solid #fb718588;color:#ff5b77;box-shadow:0 0 18px #ef444438}
+.kpi-copy{min-width:0}
+.kpi-copy h2{font-size:12.5px;font-weight:500;color:#b2c3df;margin:0 0 4px;white-space:nowrap}
+.kpi-num-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kpi-num-row strong{font-size:27px;font-weight:750;letter-spacing:-.5px;color:#ffffff;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi-delta{font-size:11.5px;font-weight:700;white-space:nowrap}
+.kpi-delta.is-up,.up{color:#36f2ba;font-style:normal}
+.kpi-delta.is-down{color:#ff6b81}
+.kpi-spark{width:88px;height:38px;margin-left:auto;flex-shrink:0}
+
+/* Row 2: Readiness Overview, Top Skills, Ask AI */
+.college-grid{display:grid;grid-template-columns:1.65fr 1fr 1.15fr;gap:18px;margin-bottom:18px;align-items:stretch}
+.tpo-legend{display:flex;align-items:center;gap:14px;font-size:12px;color:#b8c7e2}
+.tpo-legend span{display:inline-flex;align-items:center;gap:6px}
+.tpo-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.leg-overall i{background:#38a8ff;box-shadow:0 0 8px #38a8ff}
+.leg-ready i{background:#9b5cff;box-shadow:0 0 8px #9b5cff}
+.readiness-body{display:grid;grid-template-columns:156px minmax(0,1fr);gap:16px;align-items:center}
+.readiness-ring-col{display:flex;flex-direction:column;align-items:center;text-align:center}
+.donut-svg{width:132px;height:132px;filter:drop-shadow(0 0 14px rgba(45,224,198,.2))}
+.donut-value{font-size:24px;font-weight:800;fill:#f5f9ff}
+.readiness-caption{font-size:13px;font-weight:650;color:#e6eefb;line-height:1.3;margin-top:6px}
+.readiness-trend{font-size:11.5px;font-weight:650;color:#36f2ba;margin-top:4px}
+.readiness-chart-col{min-width:0}
+.line-chart-svg{width:100%;height:auto;display:block}
+.chart-grid-line{stroke:#243556;stroke-dasharray:3 4;stroke-width:1}
+.chart-axis-text{fill:#8da2c6;font-size:10.5px;font-weight:500}
+.chart-focus-guide{stroke:#465f9038;stroke-width:1}
+.chart-dot{transition:r .15s ease}
+.readiness-hover{font-size:11.5px;color:#9eb5da;text-align:right;margin:4px 4px 0;min-height:16px}
+
+/* Skills card */
+.skills-card{display:flex;flex-direction:column}
+.skills-list{display:grid;gap:14px;margin:4px 0 auto;padding:6px 0}
+.skill-row{display:grid;grid-template-columns:96px minmax(0,1fr) 38px;align-items:center;gap:10px}
+.skill-name{font-size:13px;color:#dce7fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skill-bar-svg{width:100%;height:9px;display:block}
+.skill-pct{font-size:13px;font-weight:700;color:#f3f7ff;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Ask AI card */
+.ai-panel{display:flex;flex-direction:column;background:radial-gradient(ellipse at 92% 10%,#6e3fd848,transparent 58%),linear-gradient(145deg,#211548,#0e1631);border-color:#3f3372}
+.ai-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ai-head h2{font-size:16px;font-weight:650;color:#f4f7ff;margin:0 0 6px}
+.ai-head p{font-size:12.5px;color:#b8c4e4;margin:0;line-height:1.45}
+.beta-pill{display:inline-flex;align-items:center;margin-left:7px;padding:2px 9px;border-radius:999px;background:#5941b855;border:1px solid #9077ff66;color:#dbd0ff;font-size:11px;font-weight:700;vertical-align:middle}
+.ai-doc-art{width:68px;height:56px;flex-shrink:0}
+.ai-art-svg{width:100%;height:100%;display:block}
+.ai-search-row{display:flex;align-items:stretch;border:1px solid #3f3b78;border-radius:11px;background:#131a39;overflow:hidden;margin:14px 0 12px}
+.ai-search-row input{flex:1;min-width:0;border:0;background:transparent;color:#f2f6ff;padding:11px 14px;font:inherit;font-size:13px;outline:none}
+.ai-search-row input::placeholder{color:#8fa2cc}
+.ai-go-btn{width:42px;border:0;background:linear-gradient(135deg,#7f52ff,#5c68ff);color:#ffffff;font-size:17px;font-weight:700;cursor:pointer;transition:filter .16s ease}
+.ai-go-btn:hover{filter:brightness(1.12)}
+.ai-try-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11.5px;color:#a0b2d6}
+.ai-chip,.ai-chip-add{padding:4px 10px;border:1px solid #363d6f;border-radius:8px;background:#182042;color:#dce6fc;font:inherit;font-size:11.5px;font-weight:500;cursor:pointer;transition:border-color .16s ease,background .16s ease}
+.ai-chip-add{padding:4px 9px;border-radius:50%}
+.ai-chip:hover,.ai-chip-add:hover{border-color:#8a72ff;background:#242a58}
+.ai-results{margin-top:12px;padding-top:10px;border-top:1px solid #2e2f63}
+.ai-res-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#dce6ff;margin-bottom:8px}
+.ai-res-list{display:grid;gap:7px;max-height:220px;overflow:auto}
+.ai-res-row{display:flex;flex-direction:column;gap:3px;width:100%;padding:9px 11px;border:1px solid #2f3b68;border-radius:10px;background:#0e1732;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .16s ease,background .16s ease}
+.ai-res-row:not(.is-static):hover{border-color:#7f62ff;background:#152046}
+.ai-res-row.is-static{cursor:default}
+.ai-res-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:#f3f7ff}
+.ai-res-row small{font-size:11px;color:#9eb2d6;line-height:1.4}
+.ai-match-pill{padding:2px 8px;border-radius:999px;background:#11393a;border:1px solid #2ac9a666;color:#52f6cf;font-size:11px;font-weight:700;white-space:nowrap}
+
+/* Row 3: Bottom 3 cards */
+.college-bottom-grid{display:grid;grid-template-columns:1.65fr 1fr 1.15fr;gap:18px;align-items:stretch}
+.platform-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(62px,.52fr);gap:8px}
+.platform-tile{min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:5px;padding:11px 10px;border:1px solid #223354;border-radius:12px;background:#0b1630;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .16s ease,transform .16s ease}
+.platform-tile:hover,.platform-more-tile:hover{border-color:#42f4cf;transform:translateY(-2px)}
+.platform-head{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;font-size:12px;font-weight:650;color:#e0e9fc;white-space:nowrap}
+.platform-head svg{width:18px;height:18px;flex-shrink:0}
+.platform-head span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.platform-tile strong{font-size:13.5px;font-weight:750;color:#ffffff;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.platform-tile small{font-size:11px;color:#93a8cd;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.platform-more-tile{min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border:1px solid #223354;border-radius:12px;background:#0b1630;color:#b8c8e6;font:inherit;cursor:pointer;transition:border-color .16s ease,transform .16s ease}
+.more-circle{width:28px;height:28px;border-radius:50%;border:1.5px solid #445b86;display:grid;place-items:center;font-size:17px;color:#dce8ff}
+.platform-more-tile small{font-size:11px;white-space:nowrap}
+
+.risk-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;padding-top:4px}
+.risk-col{display:flex;flex-direction:column;gap:4px}
+.risk-shield-badge{width:38px;height:38px;border-radius:11px;background:radial-gradient(circle,#22d3ee38,#0d263d);border:1px solid #2dd4bf55;display:grid;place-items:center;margin-bottom:4px}
+.risk-shield-badge svg{width:22px;height:22px}
+.risk-col strong{font-size:27px;font-weight:800;color:#ffffff;letter-spacing:-.5px;line-height:1.1;font-variant-numeric:tabular-nums}
+.risk-col small{font-size:11.5px;color:#9cb0d2}
+.risk-col.is-alert{border:1px solid #44253b;border-radius:13px;background:#ffffff04;padding:11px 12px;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .16s ease}
+.risk-col.is-alert:hover{border-color:#fb7185}
+.risk-warn-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#e6eefb;margin-bottom:4px}
+.risk-warn-label svg{width:17px;height:17px;flex-shrink:0}
+
+.hiring-featured{display:flex;align-items:center;gap:14px;padding:13px 14px;border:1px solid #233457;border-radius:14px;background:#0b1630}
+.hiring-logo-tile{width:46px;height:46px;flex:0 0 46px;border-radius:12px;background:#101c38;border:1px solid #2e4068;display:grid;place-items:center}
+.hiring-monogram{font-size:20px;font-weight:800;color:#42f4cf}
+.hiring-brand-svg{width:34px;height:34px}
+.amazon-a{font-size:25px;font-weight:800;font-family:Arial,sans-serif}
+.hiring-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.hiring-copy strong{font-size:14.5px;color:#ffffff}
+.hiring-copy span{font-size:12.5px;color:#cddaf0}
+.hiring-copy small{font-size:11px;color:#91a6cc}
+.tpo-detail-btn{padding:8px 13px;border:1px solid #2f436c;border-radius:10px;background:#142240;color:#eef5ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .16s ease,background .16s ease}
+.tpo-detail-btn:hover{border-color:#42f4cf;background:#192c50}
+
+/* Secondary subviews (Students, Jobs & Hiring, Analytics, Reports, AI Insights) */
+.subview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.subview-head h2{margin:0;font-size:20px;color:#f3f7ff}
+.subview-controls{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.subview-controls input,.subview-controls select{padding:10px 13px;border:1px solid #293b60;border-radius:10px;background:#091328;color:#eef4ff;font:inherit;font-size:13px}
+.subview-controls input{flex:1;min-width:220px}
+.student-table{display:grid;gap:9px}
+.student-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 15px;border:1px solid #213152;border-radius:12px;background:#091429;flex-wrap:wrap}
+.student-row strong{display:block;font-size:14px;color:#f2f7ff}
+.student-row small{display:block;font-size:12px;color:#93a8cd;margin-top:2px}
+.status-pill{padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.status-pill.is-ready{background:#103939;border:1px solid #2dd4bf66;color:#4df4cd}
+.status-pill.is-active{background:#122b4d;border:1px solid #38a8ff66;color:#7cc8ff}
+.status-pill.is-risk{background:#381626;border:1px solid #fb718566;color:#ff8ea0}
+.tpo-empty-state{padding:18px;border:1px dashed #2b4068;border-radius:12px;text-align:center;font-size:13px;color:#93a8cd}
+.subview-section{margin-top:16px}
+.drives-grid,.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.drive-card,.branch-box{padding:16px;border:1px solid #223355;border-radius:14px;background:#091429;display:grid;gap:12px}
+.drive-top{display:flex;align-items:center;gap:12px}
+.drive-mark{width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:#132140;border:1px solid #30446e;display:grid;place-items:center;font-weight:800;font-size:19px;color:#ffffff}
+.drive-top h3{margin:0 0 3px;font-size:15px;color:#f3f7ff}
+.drive-top p{margin:0;font-size:12.5px}
+.drive-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid #1c2b4a}
+.drive-foot small{color:#9cb0d1;font-size:12px}
+.branch-box h3{margin:0 0 6px;font-size:15px;color:#f2f7ff}
+.skill-row.is-branch{grid-template-columns:165px minmax(0,1fr) 40px}
+
+/* Modal dialog */
+.tpo-dialog{width:min(580px,calc(100% - 28px));max-height:86vh;overflow:auto;padding:24px;border:1px solid #2d4068;border-radius:20px;background:linear-gradient(155deg,#0f1d38,#081124);color:#eef4ff;box-shadow:0 28px 80px #000b}
+.tpo-dialog::backdrop{background:#020612c9;backdrop-filter:blur(6px)}
+.tpo-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.tpo-dialog-head h2{margin:0;font-size:21px;color:#f5f9ff}
+.tpo-dialog-close{width:34px;height:34px;border:1px solid #2c3f68;border-radius:10px;background:#12203d;color:#dce7fb;font-size:20px;line-height:1;cursor:pointer}
+.tpo-dialog-body{display:grid;gap:14px}
+.tpo-dialog-body h3{margin:4px 0 0;font-size:14px;color:#f2f7ff}
+.dialog-stat-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dialog-stat{padding:10px 12px;border:1px solid #233355;border-radius:12px;background:#0a152c}
+.dialog-stat small{display:block;font-size:11px;color:#93a8cd;margin-bottom:3px}
+.dialog-stat strong{font-size:15px;color:#ffffff}
+.dialog-copy{margin:0;font-size:13.5px;color:#c9d6ee}
+.jd-form{display:grid;gap:12px}
+.jd-form label{display:grid;gap:6px;font-size:12.5px;color:#bdd0ee}
+.jd-form input,.jd-form select,.jd-form textarea{width:100%;padding:10px 12px;border:1px solid #293c63;border-radius:10px;background:#081226;color:#f2f7ff;font:inherit;font-size:13px}
+.tpo-primary-btn{justify-self:start;padding:10px 18px;border:0;border-radius:12px;background:linear-gradient(110deg,#42f4cf,#21cca7);color:#042a24;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.modal-list{display:grid;gap:8px}
+.modal-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #213254;border-radius:11px;background:#091429}
+.modal-row-left{display:flex;align-items:center;gap:10px}
+.modal-row-left svg{width:24px;height:24px}
+.modal-row strong{display:block;font-size:13.5px;color:#f2f7ff}
+.modal-row small{display:block;font-size:11.5px;color:#96aad0}
+.modal-row-right{text-align:right}
+.muted-copy{font-size:12px;color:#9eb1d6;margin:4px 0}
+
+/* Light theme support when user toggles sidebar theme button */
+body.gp-light{background:#e8eff5;color:#182d3a}
+body.gp-light .college-heading h1,body.gp-light .tpo-card-head h2,body.gp-light .college-panel>h2,body.gp-light .kpi-num-row strong,body.gp-light .skill-pct,body.gp-light .platform-tile strong,body.gp-light .risk-col strong,body.gp-light .hiring-copy strong,body.gp-light .subview-head h2,body.gp-light .student-row strong,body.gp-light .drive-top h3{color:#142539}
+body.gp-light .college-workspace p,body.gp-light .kpi-copy h2,body.gp-light .skill-name,body.gp-light .risk-col small,body.gp-light .hiring-copy span,body.gp-light .hiring-copy small{color:#485e74}
+body.gp-light .college-panel{background:linear-gradient(145deg,#ffffff,#f2f7fb);border-color:#c6d5e3;box-shadow:0 10px 26px #182d3a12}
+body.gp-light .metric.is-danger{background:linear-gradient(145deg,#fff5f7,#fbecef);border-color:#e5b9c3}
+body.gp-light .ai-panel{background:linear-gradient(145deg,#f4f1ff,#eae6ff);border-color:#cabff5}
+body.gp-light .ai-search-row,body.gp-light .platform-tile,body.gp-light .platform-more-tile,body.gp-light .hiring-featured,body.gp-light .student-row,body.gp-light .drive-card,body.gp-light .branch-box,body.gp-light .ai-res-row{background:#ffffff;border-color:#cbd9e6}
+body.gp-light .ai-search-row input,body.gp-light .tpo-select,body.gp-light .tpo-upload-btn,body.gp-light .tpo-detail-btn,body.gp-light .subview-controls input,body.gp-light .subview-controls select{background:#ffffff;color:#142539;border-color:#c2d2e1}
+body.gp-light .tpo-empty-state{color:#485e74;border-color:#b6c8da}
+body.gp-light .donut-value{fill:#142539}
+body.gp-light .readiness-caption,body.gp-light .platform-head,body.gp-light .risk-warn-label{color:#182d3a}
+body.gp-light .tpo-college-card{background:#ffffff;border-color:#c5d5e3}
+body.gp-light .tpo-college-copy strong{color:#142539}
+body.gp-light .tpo-college-copy small{color:#4e667a}
+body.gp-light .tpo-college-icon{background:#eaf2f9;border-color:#c2d2e1;color:#183b5c}
+body.gp-light .kpi-delta.is-up,body.gp-light .up,body.gp-light .readiness-trend{color:#087f6a}
+
+@media(max-width:1320px){
+  .college-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .college-grid,.college-bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readiness,.platform-card{grid-column:1/-1}
+}
+@media(max-width:920px){
+  .college-grid,.college-bottom-grid,.drives-grid,.analytics-grid{grid-template-columns:1fr}
+  .platform-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+  body>.gp-sidebar{transform:translateX(-100%);transition:transform .2s ease;box-shadow:20px 0 60px #0009;z-index:30;width:214px}
+  body>.gp-sidebar.gp-open{transform:translateX(0)}
+  .tpo-menu-btn{display:inline-flex}
+  .college-workspace{margin-left:0;padding:18px 16px 28px}
+  .college-metrics,.readiness-body,.risk-split{grid-template-columns:1fr}
+}

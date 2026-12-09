@@ -1,0 +1,215 @@
+/* Practice workspace layout & visual theme */
+.practice-shell{display:grid;gap:16px}
+
+/* Hero header with pill breadcrumb & subtle aurora waves */
+.practice-hero{position:relative;overflow:hidden;border:1px solid #1a2d4c;border-radius:18px;padding:20px 24px;margin:0;background:radial-gradient(ellipse at 85% 20%,#11948836,transparent 55%),linear-gradient(145deg,#081529,#060f1f)}
+.practice-hero-aurora{position:absolute;inset:0;pointer-events:none;opacity:.85}
+.practice-hero-aurora svg{width:100%;height:100%;display:block}
+.practice-hero-row{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.practice-hero-copy{min-width:0}
+.practice-crumb-pill{display:inline-flex;align-items:center;gap:8px;padding:4px 13px;margin:0 0 12px;border-radius:999px;background:#0d2c36;border:1px solid #246b71;font-size:12.5px;font-weight:600;color:#bcece1}
+.practice-crumb-pill a{color:#7af6dc;text-decoration:none}
+.practice-crumb-pill a:hover{text-decoration:underline}
+.practice-hero h1{margin:0 0 6px;font-size:clamp(32px,3vw,42px);line-height:1.1;letter-spacing:-.8px;color:#f5f9ff}
+.practice-hero p{margin:0;font-size:14.5px;color:#b8cae4}
+.practice-hero-user{display:flex;align-items:center;gap:10px;margin-left:auto}
+.practice-signin-pill{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;border:1px solid #42f4cf;background:#0c2139;color:#42f4cf;font-size:13px;font-weight:700;text-decoration:none}
+.practice-signin-pill:hover{background:#12304e}
+
+/* Two-column main workspace */
+.practice-workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
+.practice-primary{display:grid;gap:14px;min-width:0}
+.practice-rail{display:grid;gap:14px;min-width:0}
+
+/* Override heavy 3D panel borders from learn.css for sleek modern flat glass cards */
+body.practice-modern>header{display:none}
+.practice-modern main :is(.panel,.metric-card){border:1px solid #1d2f52;border-top-color:#263c65;border-bottom-color:#152440;background:linear-gradient(155deg,#0b162d,#081122);box-shadow:0 12px 30px rgba(2,7,18,.42);transform:none}
+.practice-modern main :is(.panel,.metric-card):hover{transform:none;border-color:#2b4673;box-shadow:0 14px 34px rgba(2,7,18,.5)}
+
+/* Section tabs row */
+.practice-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #1e3154;border-radius:12px;background:#0a152a;overflow:hidden}
+.practice-tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 12px;border:0;border-right:1px solid #1a2a49;border-radius:0;background:transparent;color:#c3d2ec;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .16s ease,color .16s ease}
+.practice-tab:last-child{border-right:0}
+.practice-tab svg{width:17px;height:17px;flex-shrink:0}
+.practice-tab:hover:not(.is-active){background:#122241;color:#f3f7ff}
+.practice-tab.is-active{background:linear-gradient(120deg,#3ef5cc,#22d4a8);color:#04241e;font-weight:750;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.practice-tab.is-active svg{color:#04241e}
+
+/* Cohort sub-selector pill strip */
+.cohort-switcher{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0}
+.cohort-chip{padding:7px 13px;border:1px solid #24385d;border-radius:999px;background:#0c1932;color:#c8d6ef;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.cohort-chip:hover{border-color:#42f4cf;color:#ffffff}
+.cohort-chip.is-active{border-color:#42f4cf;background:#12393c;color:#54f7d4}
+
+/* Two KPI summary cards */
+.practice-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.metric-card{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:14px}
+.metric-icon{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:12px}
+.metric-icon svg{width:22px;height:22px}
+.metric-icon.is-solved{background:linear-gradient(145deg,#25285b,#161b42);border:1px solid #414998;color:#8294ff}
+.metric-icon.is-topics{background:linear-gradient(145deg,#133663,#0d2346);border:1px solid #255a96;color:#41dbff}
+.metric-body{flex:1;min-width:0}
+.metric-label{display:block;font-size:12.5px;color:#b2c3e0;margin-bottom:2px}
+.metric-body strong{display:block;font-size:21px;font-weight:800;letter-spacing:-.4px;color:#ffffff;line-height:1.15;font-variant-numeric:tabular-nums}
+.metric-bar-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.metric-bar-wrap{flex:1;min-width:0}
+.progress-bar-svg{width:100%;height:7px;display:block}
+.metric-bar-row b{font-size:12px;font-weight:700;color:#d6e3f8;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Problem Library panel & filters */
+.library{padding:18px;border-radius:16px}
+.library-heading{display:flex;align-items:flex-start;gap:11px;margin-bottom:14px;flex-wrap:wrap}
+.library-icon{display:grid;place-items:center;width:24px;height:24px;color:#3af2c7;margin-top:2px;flex-shrink:0}
+.library-icon svg{width:21px;height:21px}
+.library-heading h2{margin:0;font-size:20px;color:#f3f7ff}
+.library-heading p{margin:3px 0 0;font-size:13px;color:#9cb0d1}
+.practice-status{margin-left:auto;font-size:12px;color:#83e8d2;align-self:center}
+
+.practice-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0;margin:0 0 14px;border:0;background:transparent}
+.practice-toolbar .search-field{display:flex;align-items:center;gap:8px;flex:1 1 200px;min-width:170px;margin:0;padding:0 12px;height:38px;border:1px solid #25385c;border-radius:10px;background:#081225;color:#8ea3c9}
+.practice-toolbar .search-ico svg{width:16px;height:16px;display:block}
+.practice-toolbar .search-field input{flex:1;min-width:0;border:0;margin:0;padding:0;background:transparent;color:#eef4ff;font-size:13px;outline:none}
+.practice-toolbar .search-field input::placeholder{color:#8196be}
+.practice-toolbar select{flex:0 1 auto;width:auto;min-width:96px;max-width:165px;height:38px;margin:0;padding:0 10px;border:1px solid #25385c;border-radius:10px;background:#0c1932;color:#dbe6fa;font-size:12.5px;font-weight:600;cursor:pointer}
+.practice-toolbar select:hover,.practice-toolbar .search-field:focus-within{border-color:#42f4cf}
+.clear-btn{height:38px;padding:0 12px;border:1px solid #25385c;border-radius:10px;background:#0c1932;color:#b7c9e6;font-size:12px;font-weight:600}
+.clear-btn:hover{border-color:#42f4cf;color:#ffffff}
+
+/* Problem table */
+.problem-table-heading,.problem-row{display:grid;grid-template-columns:54px minmax(180px,2.2fr) 92px minmax(125px,1.25fr) 104px;align-items:center;gap:10px}
+.problem-table-heading{padding:10px 12px;border-radius:10px;background:#172542;font-size:12.5px;font-weight:650;color:#cbd7ee}
+.problem-table-heading span:last-child{text-align:right}
+#problems{display:block;max-height:none;overflow:visible}
+.problem-row{padding:10px 12px;border-bottom:1px solid #182744;transition:background .14s ease}
+.problem-row:hover{background:#0f1d38}
+.solve-toggle{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:#6278a1;cursor:pointer}
+.solve-toggle svg{width:20px;height:20px}
+.solve-toggle:hover{background:#16284a;color:#42f4cf}
+.solve-toggle.is-solved{color:#2be89b}
+
+.problem-cell{display:flex;align-items:center;gap:8px;min-width:0}
+.problem-link{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:0;border:0;background:transparent;color:#edf3ff;font-size:13.5px;font-weight:600;text-decoration:none}
+.problem-link:hover{color:#42f4cf}
+.problem-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.problem-ext-ico{width:14px;height:14px;flex-shrink:0;color:#7e97c2}
+.problem-link:hover .problem-ext-ico{color:#42f4cf}
+.bookmark-toggle{margin-left:auto;display:inline-grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:7px;background:transparent;color:#64799e;font-size:14px;opacity:.45;cursor:pointer;flex-shrink:0}
+.problem-row:hover .bookmark-toggle,.bookmark-toggle.is-saved{opacity:1}
+.bookmark-toggle.is-saved{color:#fbbf24}
+.bookmark-toggle:hover{background:#182a4d;color:#fbbf24}
+
+.difficulty{display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;width:max-content}
+.difficulty.easy{background:#103a31;color:#42f4ba;border:1px solid #1f6b56}
+.difficulty.medium{background:#3b2d14;color:#f5c24c;border:1px solid #6b501f}
+.difficulty.hard{background:#3e1926;color:#ff788b;border:1px solid #752a3f}
+
+.topic-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.topic-pill{display:inline-flex;padding:3px 10px;border-radius:999px;background:#14233f;border:1px solid #263b61;color:#cad8ef;font-size:11.5px;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage-cell{text-align:right;font-size:12.5px;color:#aebfdf;white-space:nowrap}
+.empty{padding:24px 12px;text-align:center;color:#9bb0d4;font-size:13.5px}
+
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;margin-top:8px;border-top:1px solid #1b2a49;flex-wrap:wrap}
+.pagination span{font-size:12.5px;color:#9eb3d6}
+.pagination-btns{display:flex;align-items:center;gap:10px}
+.pagination button{padding:7px 13px;border-radius:9px;font-size:12.5px}
+
+/* Right rail cards */
+.topic-progress,.daily-challenge{padding:18px;border-radius:16px}
+.rail-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.rail-title-wrap{display:flex;align-items:center;gap:8px}
+.rail-icon svg{width:19px;height:19px;color:#3af2c7;display:block}
+.rail-heading h2{margin:0;font-size:16px;color:#f3f7ff}
+.rail-link-btn{padding:2px 4px;border:0;background:transparent;color:#42f4cf;font:inherit;font-size:12.5px;font-weight:650;cursor:pointer}
+.rail-link-btn:hover{text-decoration:underline;background:transparent}
+#topic-progress-list{display:grid;gap:13px}
+.topic-progress-row{display:grid;grid-template-columns:104px minmax(0,1fr) 36px;align-items:center;gap:10px;width:100%;padding:2px 0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.topic-progress-row:hover span{color:#42f4cf}
+.topic-progress-row span{font-size:12.5px;color:#d6e2f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topic-progress-row b{font-size:12.5px;font-weight:700;color:#eef5ff;text-align:right;font-variant-numeric:tabular-nums}
+
+.daily-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.daily-bolt{font-size:16px;line-height:1}
+.daily-challenge h2{margin:0;font-size:16px;color:#f3f7ff}
+.daily-challenge p{margin:0 0 14px;font-size:12.5px;color:#a5b8d9;line-height:1.45}
+.daily-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #24385d;border-radius:12px;background:#0e1b35;color:#f3f7ff;text-decoration:none;transition:border-color .16s ease,background .16s ease}
+.daily-card:hover{border-color:#42f4cf;background:#132342}
+.daily-card-ico{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:#1d2559;border:1px solid #3c4690;color:#7f92ff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;font-weight:700}
+.daily-card-copy{min-width:0;flex:1;display:grid;gap:5px}
+.daily-card-copy strong{font-size:13.5px;color:#ffffff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daily-card-arrow{color:#9eb5da;font-size:16px}
+.daily-cta{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:11px 16px;border-radius:999px;background:linear-gradient(120deg,#42f4cf,#23d4a7);color:#04261f;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(35,212,167,.24)}
+.daily-cta:hover{filter:brightness(1.07)}
+
+/* Dialog modal */
+.practice-dialog{width:min(620px,calc(100% - 28px));max-height:86vh;overflow:auto;padding:24px;border:1px solid #2a3e66;border-radius:20px;background:linear-gradient(155deg,#0f1d38,#081124);color:#eef4ff;box-shadow:0 28px 80px #000b}
+.practice-dialog::backdrop{background:#020612c9;backdrop-filter:blur(6px)}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dialog-head h2{margin:0;font-size:21px;color:#f5f9ff}
+.dialog-close{width:34px;height:34px;padding:0;border:1px solid #2c3f68;border-radius:10px;background:#12203d;color:#dce7fb;font-size:20px;line-height:1}
+.dialog-body{display:grid;gap:14px}
+.dialog-list{display:grid;gap:8px}
+.dialog-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #213254;border-radius:11px;background:#0a152c;color:inherit;font:inherit;text-align:left;width:100%}
+.dialog-row.is-click{cursor:pointer}
+.dialog-row.is-click:hover{border-color:#42f4cf;background:#102040}
+.dialog-box{padding:12px 14px;border:1px solid #233457;border-radius:12px;background:#091429}
+.dialog-box h3{margin:0 0 6px;font-size:14px;color:#42f4cf}
+.dialog-box p,.dialog-box li{margin:4px 0;font-size:13.5px;color:#cddaf0}
+.dialog-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Profile avatar + menu */
+.gp-user-avatar{display:grid;place-items:center;width:42px;height:42px;padding:0;border:2px solid #42f4d1;border-radius:50%;background:#252d63;color:#fff!important;font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 0 0 3px rgba(66,244,209,.12),0 0 18px rgba(66,244,209,.35)}
+.profile-menu-wrap{position:relative;display:inline-flex;align-items:center;flex-shrink:0}
+.profile-menu{position:absolute;top:calc(100% + 10px);right:0;min-width:224px;max-width:280px;padding:8px;border:1px solid #304462;border-radius:16px;background:linear-gradient(155deg,#101e36,#091325);box-shadow:0 20px 44px rgba(2,8,18,.72);z-index:40;display:grid;gap:4px}
+.profile-menu-head{padding:8px 10px 6px;display:grid;gap:2px}
+.profile-menu-name{font-size:13.5px;font-weight:700;color:#f2f7ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-menu-email{font-size:11.5px;color:#9db0d1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-menu-sep{height:1px;margin:2px 4px 4px;background:#223452}
+.profile-menu-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:transparent;color:#dce7fa;font:inherit;font-size:13.5px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer}
+.profile-menu-item svg{width:18px;height:18px;flex:0 0 18px;color:#74eed7}
+.profile-menu-item:hover{background:#172a49;color:#ffffff}
+.profile-menu-logout svg{color:#ff9aab}
+.profile-menu-logout:hover{background:#33192a;color:#ffd4dc}
+
+/* Light theme support */
+body.algonix-shell.gp-light .practice-hero{background:radial-gradient(ellipse at 85% 20%,#20c9a628,transparent 55%),linear-gradient(145deg,#ffffff,#eaf3fa);border-color:#c2d4e4}
+body.algonix-shell.gp-light .practice-hero h1,body.algonix-shell.gp-light .library-heading h2,body.algonix-shell.gp-light .metric-body strong,body.algonix-shell.gp-light .rail-heading h2,body.algonix-shell.gp-light .daily-challenge h2,body.algonix-shell.gp-light .daily-card-copy strong{color:#142539}
+body.algonix-shell.gp-light .practice-crumb-pill{background:#dff4ef;border-color:#88cec0;color:#0b5e50}
+body.algonix-shell.gp-light .practice-crumb-pill a{color:#065f46}
+body.algonix-shell.gp-light :is(.panel,.metric-card){background:linear-gradient(155deg,#ffffff,#f3f8fc);border-color:#c5d5e4;box-shadow:0 10px 26px rgba(18,42,62,.08)}
+body.algonix-shell.gp-light .practice-tabs{background:#ffffff;border-color:#c4d4e3}
+body.algonix-shell.gp-light .practice-tab{color:#3d536b;border-right-color:#d8e3ee}
+body.algonix-shell.gp-light .practice-tab.is-active{color:#04241e}
+body.algonix-shell.gp-light .problem-table-heading{background:#e5eff7;color:#183047}
+body.algonix-shell.gp-light .problem-row{border-bottom-color:#dbe6f0}
+body.algonix-shell.gp-light .problem-row:hover{background:#f0f6fb}
+body.algonix-shell.gp-light .problem-link{color:#142539}
+body.algonix-shell.gp-light .topic-pill{background:#edf4fa;border-color:#c3d4e3;color:#274059}
+body.algonix-shell.gp-light .daily-card{background:#ffffff;border-color:#c5d5e4;color:#142539}
+body.algonix-shell.gp-light .practice-toolbar .search-field,body.algonix-shell.gp-light .practice-toolbar select,body.algonix-shell.gp-light .clear-btn{background:#ffffff;border-color:#c3d4e3;color:#142539}
+body.algonix-shell.gp-light .profile-menu{background:#ffffff;border-color:#c5d5e3}
+body.algonix-shell.gp-light .profile-menu-name{color:#142539}
+body.algonix-shell.gp-light .profile-menu-item{color:#21374d}
+body.algonix-shell.gp-light .profile-menu-item:hover{background:#eaf3fa}
+
+/* Hide legacy inline detail pane as catalogue opens dedicated solve page */
+body #detail.problem-detail{display:none!important}
+
+@media(max-width:1100px){
+  .practice-workspace{grid-template-columns:1fr}
+  .practice-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .practice-metrics{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  body.practice-modern>header{display:flex;padding:12px 16px}
+  body.practice-modern>header>*:not(.algonix-menu-btn){display:none}
+}
+@media(max-width:640px){
+  .practice-tabs{grid-template-columns:1fr}
+  .practice-tab{border-right:0;border-bottom:1px solid #1a2a49}
+  .practice-tab:last-child{border-bottom:0}
+  .practice-rail{grid-template-columns:1fr}
+  .problem-table-heading,.problem-row{grid-template-columns:36px minmax(120px,1fr) 76px}
+  .topic-pills,.stage-cell,.problem-table-heading span:nth-child(4),.problem-table-heading span:nth-child(5){display:none}
+}

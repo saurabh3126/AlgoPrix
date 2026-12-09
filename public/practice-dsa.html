@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Practice · AlgoPrix</title>
+  <link rel="stylesheet" href="/learn.css">
+  <link rel="stylesheet" href="/practice.css">
+  <script type="module" src="/dsa-practice.js"></script>
+</head>
+<body class="practice-modern">
+  <header>
+    <a class="brand" href="/">Λ <strong>AlgoPrix</strong></a>
+    <a href="/">Dashboard</a>
+    <a href="/practice">Practice sections</a>
+    <a href="/patterns">Patterns</a>
+    <a href="/learn">Learn</a>
+    <span id="identity">Guest explorer</span>
+    <a id="signin" href="/learn?signin=1&amp;next=practice%2Fdsa">Sign in</a>
+  </header>
+
+  <main class="practice-shell">
+    <section class="intro practice-hero">
+      <div class="practice-hero-aurora" id="hero-aurora" aria-hidden="true"></div>
+      <div class="practice-hero-row">
+        <div class="practice-hero-copy">
+          <nav class="breadcrumbs practice-crumb-pill" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Practice</span>
+          </nav>
+          <h1 id="practice-title">Practice</h1>
+          <p id="overview">Build confidence. Solve independently.</p>
+        </div>
+        <div class="practice-hero-user" id="hero-user">
+          <a id="hero-signin" class="practice-signin-pill" href="/learn?signin=1&amp;next=practice%2Fdsa">Sign in</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="practice-workspace">
+      <div class="practice-primary">
+        <nav class="practice-tabs" id="practice-tabs" aria-label="Practice sections"></nav>
+        <div class="cohort-switcher" id="cohort-bar" hidden aria-label="Cohort selection"></div>
+
+        <section class="practice-metrics" id="practice-metrics" aria-label="Practice summary">
+          <article class="metric-card">
+            <span class="metric-icon is-solved" id="solved-icon" aria-hidden="true"></span>
+            <div class="metric-body">
+              <span class="metric-label">Solved Problems</span>
+              <strong id="solved-stat">0 / 0</strong>
+              <div class="metric-bar-row">
+                <div class="metric-bar-wrap" id="solved-bar-wrap"></div>
+                <b id="solved-percent">0%</b>
+              </div>
+            </div>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon is-topics" id="topic-icon" aria-hidden="true"></span>
+            <div class="metric-body">
+              <span class="metric-label">Topic Progress</span>
+              <strong id="topic-stat">0 / 0 topics</strong>
+              <div class="metric-bar-row">
+                <div class="metric-bar-wrap" id="topic-bar-wrap"></div>
+                <b id="topic-percent">0%</b>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel library" aria-labelledby="library-title">
+          <div class="library-heading">
+            <span class="library-icon" id="library-icon" aria-hidden="true"></span>
+            <div>
+              <h2 id="library-title">Problem Library</h2>
+              <p id="library-subtitle">Explore and solve problems to strengthen your DSA skills.</p>
+            </div>
+            <p id="status" class="practice-status" role="status"></p>
+          </div>
+
+          <section class="filters practice-toolbar" aria-label="Problem filters">
+            <label class="search-field" aria-label="Search problems">
+              <span class="search-ico" id="search-icon" aria-hidden="true"></span>
+              <input id="query" type="search" placeholder="Search problems...">
+            </label>
+            <select id="topic" aria-label="Filter by topic"><option value="">Topic</option></select>
+            <select id="difficulty" aria-label="Filter by difficulty">
+              <option value="">Difficulty</option>
+              <option>Easy</option>
+              <option>Medium</option>
+              <option>Hard</option>
+            </select>
+            <select id="stage" aria-label="Filter by stage">
+              <option value="">Stage</option>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+            <select id="status-filter" aria-label="Filter by completion status">
+              <option value="">Status</option>
+              <option value="solved">Solved</option>
+              <option value="unsolved">Unsolved</option>
+              <option value="saved">Bookmarked</option>
+            </select>
+            <select id="sort" aria-label="Sort problems">
+              <option value="roadmap">Order: Roadmap</option>
+              <option value="difficulty">Order: Difficulty</option>
+              <option value="title">Order: A–Z</option>
+            </select>
+            <input id="saved" type="checkbox" hidden aria-hidden="true">
+            <button id="clear" type="button" class="clear-btn">Reset</button>
+          </section>
+
+          <div class="problem-table-heading" id="table-heading">
+            <span>Status</span>
+            <span>Problem</span>
+            <span>Difficulty</span>
+            <span>Topic</span>
+            <span id="col-fifth">Stage</span>
+          </div>
+          <nav id="problems" aria-label="Problems table"></nav>
+
+          <div class="pagination" aria-label="Problem pages">
+            <span id="count" role="status"></span>
+            <div class="pagination-btns">
+              <button id="previous" type="button">Previous</button>
+              <span id="page-label"></span>
+              <button id="next" type="button">Next</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="practice-rail">
+        <section class="panel topic-progress" aria-labelledby="rail-topics-title">
+          <div class="rail-heading">
+            <div class="rail-title-wrap">
+              <span class="rail-icon" id="rail-icon" aria-hidden="true"></span>
+              <h2 id="rail-topics-title">Topic Progress</h2>
+            </div>
+            <button type="button" id="topic-view-all" class="rail-link-btn">View all →</button>
+          </div>
+          <div id="topic-progress-list"></div>
+        </section>
+
+        <section class="panel daily-challenge" aria-labelledby="daily-title">
+          <div class="daily-head">
+            <span class="daily-bolt" id="daily-bolt" aria-hidden="true"></span>
+            <h2 id="daily-title">Daily Challenge</h2>
+          </div>
+          <p>Solve today’s handpicked problem and keep your streak going!</p>
+          <a id="daily-card" class="daily-card" href="/playground" target="_blank" rel="noopener noreferrer"></a>
+          <a id="daily-cta" class="daily-cta" href="/playground" target="_blank" rel="noopener noreferrer">Solve Now →</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="practice-dialog" class="practice-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow" id="dialog-eyebrow">ALGOPRIX PRACTICE</p>
+        <h2 id="dialog-title"></h2>
+      </div>
+      <button type="button" id="dialog-close" class="dialog-close" aria-label="Close dialog">×</button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+</body>
+</html>

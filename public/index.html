@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Code Playground · AlgoPrix</title>
+  <link rel="stylesheet" href="/learn.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="pg-modern">
+  <header class="pg-mobile-bar">
+    <a class="brand" href="/" aria-label="AlgoPrix home"><span>Λ</span> AlgoPrix</a>
+    <span class="section">PLAYGROUND</span>
+  </header>
+
+  <main class="pg-shell">
+    <section class="pg-hero" aria-label="Problem and workspace header">
+      <div class="pg-hero-aurora" id="pg-aurora" aria-hidden="true"></div>
+      <div class="pg-hero-top">
+        <div class="pg-hero-nav">
+          <a id="back-link" class="back-pill" href="/practice/dsa" hidden>← Back to Practice</a>
+          <nav class="pg-crumb" id="pg-crumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">›</span>
+            <span id="problem-eyebrow">Playground</span>
+          </nav>
+          <div id="problem-badge" class="pg-badges">
+            <span class="pg-pill is-stage">Code Playground</span>
+          </div>
+        </div>
+
+        <div class="account-controls" id="account-controls">
+          <div id="connection" class="pg-conn-pill" role="status">Checking compiler…</div>
+          <button type="button" id="mark-solved-btn" class="pg-solved-pill" hidden>○ Mark Solved</button>
+          <button type="button" id="access" class="quiet pg-hdr-btn" hidden>Access</button>
+          <span id="account-name" hidden></span>
+          <button type="button" id="logout" class="quiet" hidden>Sign out</button>
+          <div id="pg-account-slot" class="pg-account-slot">
+            <button type="button" id="account" class="pg-signin-btn">Sign in</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-hero-title">
+        <h1 id="page-heading">Code Playground</h1>
+        <p id="page-subtitle" class="subtitle">Write your solution, test with custom inputs, and inspect results.</p>
+      </div>
+    </section>
+
+    <div id="solve-shell" class="solve-shell">
+      <section id="problem-pane" class="problem-pane" hidden aria-label="Problem brief"></section>
+
+      <div class="solve-compiler">
+        <div class="workspace">
+          <section class="editor-panel" aria-label="Code editor">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <label class="lang-picker" for="language">
+                  <span>Language</span>
+                  <select id="language">
+                    <option value="cpp">C++</option>
+                    <option value="java">Java</option>
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                  </select>
+                </label>
+                <span id="filename" class="file-chip">main.cpp</span>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" id="reset" class="quiet icon-action" title="Reset starter code">Reset</button>
+                <button type="button" id="download" class="quiet icon-action" title="Download code">Download</button>
+                <button type="button" id="run" class="pg-run-btn" disabled>▶ Run Code</button>
+              </div>
+            </div>
+
+            <div class="editor">
+              <pre id="lines" aria-hidden="true">1</pre>
+              <textarea id="code" aria-label="Source code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            </div>
+
+            <div class="editor-footer">
+              <span id="save" class="save-badge">Saved on this device</span>
+              <span class="editor-hint">Shortcut: Ctrl / ⌘ + Enter</span>
+              <span id="position" class="cursor-pos">Ln 1, Col 1</span>
+            </div>
+          </section>
+
+          <aside class="pg-side-stack">
+            <section class="input-panel" aria-label="Standard input">
+              <div class="panel-title">
+                <h2>Standard Input</h2>
+                <span class="mono-tag">stdin</span>
+              </div>
+              <p class="input-note">Enter custom test input passed to your program.</p>
+              <textarea id="stdin" aria-label="Standard input" placeholder="Example: 5 7" spellcheck="false"></textarea>
+            </section>
+
+            <section id="starter-guide" class="guide">
+              <p class="eyebrow">SANDBOX LIMITS</p>
+              <h2>Standalone Mode</h2>
+              <p>Test snippets in <code>C++</code>, <code>Java</code>, <code>Python</code>, or <code>JS</code>.</p>
+              <dl>
+                <div><dt>CPU / Wall</dt><dd>3s / 10s</dd></div>
+                <div><dt>Memory Limit</dt><dd>250 MiB</dd></div>
+                <div><dt>Retention</dt><dd>30 days (signed-in)</dd></div>
+              </dl>
+            </section>
+          </aside>
+        </div>
+
+        <section class="results pg-console" aria-label="Execution console">
+          <div class="result-toolbar">
+            <div class="console-title-row">
+              <h2>Console</h2>
+              <span id="status" class="console-status" role="status">Ready</span>
+            </div>
+            <div class="metrics" id="metrics"></div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Execution output">
+            <button type="button" role="tab" aria-selected="true" data-tab="stdout">Output</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="stderr">Errors</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="compileOutput">Compiler</button>
+          </div>
+          <pre id="output" role="tabpanel" tabindex="0">Your program’s output will appear here.</pre>
+        </section>
+      </div>
+    </div>
+
+    <section class="results history" aria-labelledby="history-title">
+      <div class="result-toolbar">
+        <div class="console-title-row">
+          <h2 id="history-title">Run History</h2>
+          <span class="history-sub">Private to your account · Saved for 30 days</span>
+        </div>
+        <button type="button" id="history-refresh" class="quiet">Refresh</button>
+      </div>
+      <p id="history-message" role="status">Sign in to save and revisit runs.</p>
+      <div id="history-list"></div>
+      <button type="button" id="history-more" class="quiet" hidden>Load older runs</button>
+    </section>
+
+    <footer class="pg-footer">
+      <span>AlgoPrix Workbench · Browser drafts auto-saved locally</span>
+      <span>Signed-in runs save code, input, and results for 30 days</span>
+    </footer>
+  </main>
+
+  <dialog id="access-dialog">
+    <form method="dialog">
+      <h2>Private Preview Access</h2>
+      <p>If your server requires an access token, enter it here. It stays in this tab’s memory.</p>
+      <label for="token">Access token</label>
+      <input id="token" type="password" autocomplete="off">
+      <div class="dialog-actions">
+        <button value="cancel" class="quiet">Cancel</button>
+        <button id="connect" value="connect">Connect</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="account-dialog">
+    <form id="account-form">
+      <h2 id="account-title">Welcome back</h2>
+      <p id="account-description">Sign in to keep your compiler results private.</p>
+      <div id="name-field" hidden>
+        <label for="name">Name</label>
+        <input id="name" autocomplete="name" maxlength="80">
+      </div>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required maxlength="254">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required maxlength="128">
+      <p id="account-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="account-cancel" class="quiet">Cancel</button>
+        <button id="account-submit">Sign in</button>
+      </div>
+      <button type="button" id="account-mode" class="quiet">Create an account</button>
+    </form>
+  </dialog>
+
+  <dialog id="run-dialog">
+    <h2>Saved Run</h2>
+    <p id="run-detail-status" role="status"></p>
+    <h3>Output</h3>
+    <pre id="run-detail-output"></pre>
+    <h3>Errors / Compiler Messages</h3>
+    <pre id="run-detail-errors"></pre>
+    <details>
+      <summary>View submitted code and input</summary>
+      <h3>Code</h3>
+      <pre id="run-detail-source"></pre>
+      <h3>Input</h3>
+      <pre id="run-detail-input"></pre>
+    </details>
+    <div class="dialog-actions">
+      <button type="button" id="run-detail-refresh" class="quiet">Refresh result</button>
+      <button type="button" id="run-detail-close">Close</button>
+    </div>
+  </dialog>
+</body>
+</html>

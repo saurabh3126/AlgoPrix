@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+coverage/
+*.log
+infra/judge0/judge0.conf
+.vercel/
+.vercel-static/
+.chrome-test/

@@ -1,0 +1,26 @@
+{
+  "name": "algonixnew",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "nodemon --watch server --watch public --ext js,json,html,css --exec \"node --env-file-if-exists=.env\" server/index.js",
+    "test": "node --test",
+    "test:integration": "node scripts/integration-check.js",
+    "db:check": "node --env-file-if-exists=.env scripts/check-database.js",
+    "seed:demo": "node --env-file-if-exists=.env scripts/seed-demo-users.js",
+    "compiler:check": "node --env-file-if-exists=.env scripts/check-compiler.js",
+    "compiler:smoke": "node --env-file-if-exists=.env scripts/check-compiler.js --smoke"
+  },
+  "dependencies": {
+    "mongodb": "^7.9.1"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^11.3.0",
+    "nodemon": "^3.1.14"
+  }
+}

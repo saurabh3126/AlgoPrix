@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Classroom submissions · AlgoPrix</title><link rel="stylesheet" href="/learn.css"><link rel="stylesheet" href="/guest-programmes.css"><script type="module" src="/teacher.js"></script></head><body>
+<header><a href="/">AlgoPrix</a><span id="identity">Teacher workspace</span><a href="/profile">Profile</a></header>
+<main><section class="intro"><p class="eyebrow">TEACHER WORKSPACE</p><h1>What did you teach today?</h1><p>Record class coverage for your assigned sections.</p></section>
+<p id="status" role="status">Checking access…</p><a id="login" href="/learn?signin=1" hidden>Sign in to continue</a>
+<form id="submission" class="panel" hidden>
+<label>Graduation batch<select id="batch" required></select></label>
+<label>Assigned section<select id="section" required></select></label>
+<label>Verified cohort<select id="cohort" required></select></label>
+<label>Topic taught<select id="topic" required></select></label>
+<label>Class date<input id="date" type="date" required></label>
+<label>Class notes <small>(optional)</small><textarea id="notes" rows="5" maxlength="3000" placeholder="What you covered, examples discussed, and points students should revise"></textarea></label>
+<button id="save" class="primary" type="submit" disabled>Submit class coverage</button>
+<p>Submitting records classroom coverage for the whole section. It does not mark students’ personal learning as complete.</p>
+</form><section class="panel" id="history" hidden><h2>Recent submissions for this section</h2><div id="logs"></div></section></main></body></html>

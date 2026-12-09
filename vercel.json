@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node -e \"import('node:fs').then(f=>{f.mkdirSync('.vercel-static',{recursive:true});f.writeFileSync('.vercel-static/.keep','ok');})\"",
+  "outputDirectory": ".vercel-static",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "public/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.js"
+    }
+  ]
+}
