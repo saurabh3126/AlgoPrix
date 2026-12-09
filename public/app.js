@@ -230,6 +230,7 @@ $('account-form').addEventListener('submit', async e => {
   try {
     const result = await api(signup ? '/api/auth/signup' : '/api/auth/login', { name: $('name').value, email: $('email').value, password: $('password').value });
     store(); currentUser = result.user; csrfToken = result.csrfToken; attempt = null; $('password').value = '';
+    try { localStorage.setItem('algoprix-home-cache', JSON.stringify({ user: { id: currentUser.id, name: currentUser.name, email: currentUser.email, role: currentUser.role } })); } catch {}
     output = {}; renderOutput(); $('metrics').textContent = ''; $('status').textContent = 'Ready when you are';
     $('account-dialog').close(); showAccount(); load(); await connect();
   } catch (e) { $('account-error').textContent = e.message; }
@@ -237,7 +238,7 @@ $('account-form').addEventListener('submit', async e => {
 });
 $('logout').addEventListener('click', async () => {
   if (busy) { $('status').textContent = 'Wait for the current run before signing out.'; return; }
-  try { await api('/api/auth/logout', {}); store(); currentUser = null; csrfToken = ''; attempt = null; selectedRun = null; $('run-dialog').close(); output = {}; renderOutput(); $('metrics').textContent = ''; $('status').textContent = 'Signed out'; showAccount(); load(); await refreshHistory(); await connect(); }
+  try { await api('/api/auth/logout', {}); store(); currentUser = null; csrfToken = ''; attempt = null; selectedRun = null; try { localStorage.removeItem('algoprix-home-cache'); } catch {} $('run-dialog').close(); output = {}; renderOutput(); $('metrics').textContent = ''; $('status').textContent = 'Signed out'; showAccount(); load(); await refreshHistory(); await connect(); }
   catch (e) { $('connection').textContent = e.message; }
 });
 function elNode(tag, text, cls) { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }

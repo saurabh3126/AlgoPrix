@@ -79,6 +79,13 @@ test('Vercel serverless entrypoint serves dashboard at / and playground at /play
   assert.equal(home.status, 200);
   assert.match(home.headers['content-security-policy'] || '', /default-src 'self'/);
   assert.match(home.text(), /dashboard\.js/);
+  assert.match(home.text(), /<link rel="preload" as="image" href="\/robot-realistic\.webp"/);
+  assert.match(home.text(), /<img class="robot robot-render" src="\/robot-realistic\.webp"/);
+  assert.doesNotMatch(home.text(), /<svg class="robot"/);
+
+  const robotImg = await httpGet(`${url}/robot-realistic.webp`, { Host: 'algoprix-unit.vercel.app' });
+  assert.equal(robotImg.status, 200);
+  assert.match(robotImg.headers['content-type'] || '', /image\/webp/);
 
   const playground = await httpGet(`${url}/playground`, { Host: 'algoprix-unit.vercel.app' });
   assert.equal(playground.status, 200);

@@ -71,7 +71,7 @@ export function setProfileMenu(trigger, user) {
    signOutText.textContent = 'Signing out…';
    try {
     const session = await fetch('/api/auth/me', { credentials: 'same-origin' });
-    if (session.status === 401) { location.replace('/'); return; }
+    if (session.status === 401) { try { localStorage.removeItem('algoprix-home-cache'); } catch {} location.replace('/'); return; }
     const identity = await session.json();
     const response = await fetch('/api/auth/logout', {
      method: 'POST',
@@ -82,6 +82,7 @@ export function setProfileMenu(trigger, user) {
      const detail = await response.json().catch(() => ({}));
      throw new Error(detail.error || 'Could not sign out.');
     }
+    try { localStorage.removeItem('algoprix-home-cache'); } catch {}
     location.replace('/');
    } catch (error) {
     signOutBtn.disabled = false;
@@ -1245,6 +1246,7 @@ async function init(){
     const identity=await response.json();
     const logoutReq=await fetch('/api/auth/logout',{method:'POST',headers:{'X-CSRF-Token':identity.csrfToken}});
     if(!logoutReq.ok)throw new Error('Sign out failed');
+    try{localStorage.removeItem('algoprix-home-cache');}catch{}
     location.replace(location.pathname);return;
    }
   } else {

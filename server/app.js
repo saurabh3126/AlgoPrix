@@ -72,6 +72,7 @@ files['/teacher/'] = ['teacher.html', 'text/html'];
 files['/teacher.js'] = ['teacher.js', 'text/javascript'];
 files['/robot-hero.js'] = ['robot-hero.js', 'text/javascript'];
 files['/robot-realistic.png'] = ['robot-realistic.png', 'image/png'];
+files['/robot-realistic.webp'] = ['robot-realistic.webp', 'image/webp'];
 files['/algonix-logo.png'] = ['algonix-logo.png', 'image/png'];
 export function createApp({ env = process.env, judge = createJudge0(env), accounts = null, runService = null, learning = null, practice = null, platform = null, security = null, content = null, now = Date.now } = {}) {
   const jobs = new Map(), rates = new Map();
